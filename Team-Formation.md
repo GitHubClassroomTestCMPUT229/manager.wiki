@@ -1,5 +1,5 @@
 # Call
-classroom_manager.py -o <org_name> -r <repo_name> -t  
+classroom_manager.py -o <org_name> -t  
 classroom_manager.py -t  
 
 # Requirements  
