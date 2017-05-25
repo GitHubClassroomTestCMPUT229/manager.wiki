@@ -11,6 +11,9 @@ The manager supports adding members to and removing members from teams once they
 #### Call:
 * classroom_manager.py \<some_flags> -a \<team> \<member1> ... \<memberN> \<some_other_flags>
 
+#### Outcome:
+Members 1 through N are added to the team within the organization.  
+
 ### Removing members from a team
 #### Flag:
 -d
@@ -21,3 +24,7 @@ The manager supports adding members to and removing members from teams once they
 
 #### Call:
 * classroom_manager.py \<some_flags> -d \<team> \<member1> ... \<memberN> \<some_other_flags>
+
+
+#### Outcome:
+Members 1 through N are removed from the team within the organization. 
