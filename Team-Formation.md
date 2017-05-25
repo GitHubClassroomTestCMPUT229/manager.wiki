@@ -1,44 +1,47 @@
-# Call
-classroom_manager.py -o <org_name> -t  
-classroom_manager.py -t  
+The manager supports the formation of teams on GitHub.
 
-# Requirements  
-### File structure:  
+### Forming Teams
+#### Flag:
+-t
+
+#### Requirements:
+File structure:  
 * class/
     * class.txt
     * teams.txt
+* class.txt:  
+    * Format: \<member>\n...\<member>\n
+* teams.txt:
+    * Format: team:\n\<member>\n...<member>\nteam:\n...
 
-### class.txt: 
-This file contains a list of the github IDs of all the organization members.  
+#### Call
+classroom_manager.py <some_flags> -t <some_other_flags>  
 
-#### Example:  
-  * \<ID1>  
-  * \<ID2>  
-  * ...
-  * \<IDn>  
-
-### teams.txt: 
-This file contains a list of the members belonging to teams. Teams are started with the line "team:"  
-
-#### Example:  
-  * team:
-  * \<IDk>
-  * ...
-  * \<IDk+x>
-  * team:  
-  * \<IDm>
-  * ...  
-  * \<IDm+y>
-
-# Outcome
+#### Outcome
 * The manager first parses the teams and class files to determine which students are on which teams.
 * The team definitions are stored locally as "team-defs.json" in the class/ directory.
 * Then it iterates over the teams, assigning them unique IDs within the organization and creates teams on GitHub.
-* Finally, it creates "team-defs.csv" which stores a team,team-member pair on each line.  
+* Finally, it creates "team-defs.csv" which stores a team,team-member pair on each line. 
+
+#### Class Example:  
+\<ID1>  
+\<ID2>  
+...  
+\<IDn>  
+
+#### Teams Example:  
+team:  
+\<IDk>  
+...  
+\<IDk+x>  
+team:  
+\<IDm>  
+...  
+\<IDm+y>  
 
 ### Notes:
 * Teams may be of variable length.  
 * Teams may contain members of other teams.  
 * Team members are listed in no particular order within the team file.  
-* Students not members of teams default to individual teams.  
+* Students not members of any team default to being members of their own individual teams.  
 
